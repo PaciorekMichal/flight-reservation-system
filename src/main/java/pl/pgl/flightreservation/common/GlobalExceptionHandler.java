@@ -15,10 +15,6 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
-/**
- * Zamienia wyjątki na odpowiedzi w formacie RFC 9457 (application/problem+json).
- * Błędy walidacji zawierają dodatkowo listę {@code errors} z polami i komunikatami.
- */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -65,7 +61,6 @@ public class GlobalExceptionHandler {
         return problem(HttpStatus.CONFLICT, ex.getMessage());
     }
 
-    /** Ostatnia linia obrony, np. gdy dwa równoległe żądania rezerwują to samo miejsce. */
     @ExceptionHandler(DataIntegrityViolationException.class)
     ProblemDetail handleDataIntegrity(DataIntegrityViolationException ex) {
         log.warn("Naruszenie integralności danych: {}", ex.getMostSpecificCause().getMessage());

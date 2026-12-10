@@ -4,7 +4,6 @@ import java.time.format.DateTimeFormatter;
 
 import pl.pgl.flightreservation.reservation.ReservationCreatedEvent;
 
-/** Treść e-maila z potwierdzeniem rezerwacji, wspólna dla wszystkich implementacji {@link NotificationService}. */
 final class ReservationEmail {
 
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");

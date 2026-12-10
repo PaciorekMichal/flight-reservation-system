@@ -11,7 +11,6 @@ import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 import jakarta.validation.Payload;
 
-/** Miejsce wylotu musi być różne od miejsca przylotu (porównanie bez wielkości liter i białych znaków). */
 @Documented
 @Constraint(validatedBy = DifferentAirports.Validator.class)
 @Target(ElementType.TYPE)

@@ -3,10 +3,6 @@ package pl.pgl.flightreservation.flight;
 import java.time.LocalDateTime;
 import java.util.List;
 
-/**
- * @param reservedSeats numery miejsc przypisanych do rezerwacji na ten lot
- * @param departed      czy wylot już się odbył (wyliczane z daty wylotu)
- */
 public record FlightResponse(
         Long id,
         String flightNumber,

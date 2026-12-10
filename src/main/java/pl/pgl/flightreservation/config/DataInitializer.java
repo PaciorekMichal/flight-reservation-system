@@ -20,10 +20,6 @@ import pl.pgl.flightreservation.reservation.ReservationRepository;
 import pl.pgl.flightreservation.reservation.ReservationRequest;
 import pl.pgl.flightreservation.reservation.ReservationService;
 
-/**
- * Dane przykładowe ładowane przy starcie aplikacji (wyłączone w profilu "test").
- * Daty lotów są liczone względem dnia uruchomienia, więc dane zawsze wyglądają aktualnie.
- */
 @Component
 @Profile("!test")
 public class DataInitializer implements CommandLineRunner {
@@ -72,7 +68,7 @@ public class DataInitializer implements CommandLineRunner {
         reservationService.create(new ReservationRequest(warsawLondon.getId(), jan.getId(), 12));
         reservationService.create(new ReservationRequest(warsawNewYork.getId(), anna.getId(), 3));
         reservationService.create(new ReservationRequest(krakowGdansk.getId(), jan.getId(), 1));
-        // Lot, który już się odbył, nie przyjmuje nowych rezerwacji, więc historyczną rezerwację zapisujemy bezpośrednio.
+        // serwis nie pozwala rezerwować lotów z przeszłości, więc zapis bezpośrednio przez repozytorium
         reservationRepository.save(new Reservation("PGL-HIST0001", pastFlight, anna, 7,
                 LocalDateTime.now(clock).minusDays(30)));
 

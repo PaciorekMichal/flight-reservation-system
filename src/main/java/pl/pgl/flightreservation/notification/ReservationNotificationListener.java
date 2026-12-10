@@ -8,10 +8,6 @@ import org.springframework.transaction.event.TransactionPhase;
 import org.springframework.transaction.event.TransactionalEventListener;
 import pl.pgl.flightreservation.reservation.ReservationCreatedEvent;
 
-/**
- * Wysyła potwierdzenie dopiero po zatwierdzeniu transakcji - jeśli zapis rezerwacji się nie powiedzie,
- * pasażer nie dostanie maila. Błąd wysyłki nie wycofuje rezerwacji, jest tylko logowany.
- */
 @Component
 public class ReservationNotificationListener {
 

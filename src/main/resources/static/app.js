@@ -4,8 +4,6 @@ const state = { flights: [], passengers: [], reservations: [] };
 
 const TRIP_TYPES = { ONE_WAY: 'W jedną stronę', ROUND_TRIP: 'Lot + powrót' };
 
-// ---------- API ----------
-
 class ApiError extends Error {
     constructor(problem) {
         super(problem.detail || 'Wystąpił nieoczekiwany błąd');
@@ -35,9 +33,6 @@ async function api(method, url, body) {
     return data;
 }
 
-// ---------- DOM helpers ----------
-
-/** Tworzy element; dzieci tekstowe trafiają do textContent, więc dane z API nie są interpretowane jako HTML. */
 function el(tag, attrs = {}, ...children) {
     const node = document.createElement(tag);
     for (const [key, value] of Object.entries(attrs)) {
@@ -87,8 +82,6 @@ function toast(message, isError = false) {
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { node.hidden = true; }, isError ? 6000 : 4000);
 }
-
-// ---------- Formularze ----------
 
 function setEditing(form, editing) {
     const title = form.querySelector('h2');
@@ -151,8 +144,6 @@ async function confirmAndDelete(url, question, successMessage) {
     }
 }
 
-// ---------- Loty ----------
-
 const flightForm = document.getElementById('flight-form');
 
 function renderFlights() {
@@ -202,8 +193,6 @@ flightForm.addEventListener('submit', event => {
     }, (flight, updated) => `${updated ? 'Zaktualizowano' : 'Dodano'} lot ${flight.flightNumber}`);
 });
 
-// ---------- Pasażerowie ----------
-
 const passengerForm = document.getElementById('passenger-form');
 
 function renderPassengers() {
@@ -240,11 +229,8 @@ passengerForm.addEventListener('submit', event => {
     }, (passenger, updated) => `${updated ? 'Zaktualizowano' : 'Dodano'} pasażera ${passenger.firstName} ${passenger.lastName}`);
 });
 
-// ---------- Rezerwacje ----------
-
 const reservationForm = document.getElementById('reservation-form');
-/** Rezerwacja w trakcie edycji - jej obecne miejsce musi być dostępne na liście, mimo że jest "zajęte". */
-let editedReservation = null;
+let editedReservation = null; // jej obecne miejsce też musi być na liście
 
 function renderReservations() {
     const rows = state.reservations.map(r => el('tr', {},
@@ -330,8 +316,6 @@ reservationForm.addEventListener('submit', async event => {
         loadSeats();
     }
 });
-
-// ---------- Wspólne ----------
 
 for (const form of [flightForm, passengerForm, reservationForm]) {
     form.querySelector('.js-cancel').addEventListener('click', () => {

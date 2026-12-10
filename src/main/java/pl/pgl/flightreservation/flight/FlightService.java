@@ -6,12 +6,14 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pl.pgl.flightreservation.common.ConflictException;
 import pl.pgl.flightreservation.common.NotFoundException;
+import pl.pgl.flightreservation.reservation.Reservation;
 import pl.pgl.flightreservation.reservation.ReservationRepository;
 
 @Service
@@ -30,8 +32,10 @@ public class FlightService {
 
     public List<FlightResponse> findAll() {
         List<Flight> flights = flightRepository.findAllByOrderByDepartureTimeAsc();
-        Map<Long, List<Integer>> reservedSeats = reservationRepository.findReservedSeatsByFlightIds(
-                flights.stream().map(Flight::getId).toList());
+        Map<Long, List<Integer>> reservedSeats = reservationRepository
+                .findByFlightIdInOrderBySeatNumber(flights.stream().map(Flight::getId).toList()).stream()
+                .collect(Collectors.groupingBy(r -> r.getFlight().getId(),
+                        Collectors.mapping(Reservation::getSeatNumber, Collectors.toList())));
         LocalDateTime now = now();
         return flights.stream()
                 .map(flight -> FlightResponse.from(flight, reservedSeats.getOrDefault(flight.getId(), List.of()), now))
@@ -92,7 +96,6 @@ public class FlightService {
         return toResponse(flightRepository.saveAndFlush(flight));
     }
 
-    /** Usuwa lot razem ze wszystkimi rezerwacjami na ten lot. */
     @Transactional
     public void delete(Long id) {
         Flight flight = getFlight(id);

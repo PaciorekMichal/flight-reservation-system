@@ -5,9 +5,6 @@ import java.time.LocalDateTime;
 import pl.pgl.flightreservation.flight.Flight;
 import pl.pgl.flightreservation.passenger.Passenger;
 
-/**
- * @param departed czy wylot już się odbył (wyliczane z daty wylotu)
- */
 public record ReservationResponse(
         Long id,
         String reservationNumber,

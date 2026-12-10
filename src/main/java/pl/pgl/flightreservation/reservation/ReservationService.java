@@ -48,10 +48,6 @@ public class ReservationService {
         return ReservationResponse.from(getReservation(id), now());
     }
 
-    /**
-     * Tworzy rezerwację po sprawdzeniu, że lot się jeszcze nie odbył, a miejsce istnieje i jest wolne.
-     * E-mail z potwierdzeniem jest wysyłany dopiero po zatwierdzeniu transakcji.
-     */
     @Transactional
     public ReservationResponse create(ReservationRequest request) {
         Flight flight = getFlight(request.flightId());

@@ -6,7 +6,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 import pl.pgl.flightreservation.reservation.ReservationCreatedEvent;
 
-/** Domyślna implementacja - zamiast wysyłać e-mail, wypisuje jego treść do logów. */
 @Service
 @ConditionalOnProperty(name = "app.mail.enabled", havingValue = "false", matchIfMissing = true)
 public class LoggingNotificationService implements NotificationService {

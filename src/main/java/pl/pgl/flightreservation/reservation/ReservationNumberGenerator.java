@@ -4,7 +4,6 @@ import java.security.SecureRandom;
 
 import org.springframework.stereotype.Component;
 
-/** Generuje numery rezerwacji w formacie PGL-XXXXXXXX (bez łatwych do pomylenia znaków 0/O, 1/I). */
 @Component
 public class ReservationNumberGenerator {
 

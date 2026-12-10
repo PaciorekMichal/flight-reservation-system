@@ -58,7 +58,6 @@ public class PassengerService {
         return PassengerResponse.from(passengerRepository.saveAndFlush(passenger));
     }
 
-    /** Usuwa pasażera razem ze wszystkimi jego rezerwacjami. */
     @Transactional
     public void delete(Long id) {
         Passenger passenger = getPassenger(id);

@@ -2,7 +2,6 @@ package pl.pgl.flightreservation.reservation;
 
 import java.time.LocalDateTime;
 
-/** Publikowane po utworzeniu rezerwacji; na jego podstawie wysyłany jest e-mail do pasażera. */
 public record ReservationCreatedEvent(
         String reservationNumber,
         String flightNumber,

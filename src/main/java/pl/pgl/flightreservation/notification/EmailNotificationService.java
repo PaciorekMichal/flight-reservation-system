@@ -9,7 +9,6 @@ import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 import pl.pgl.flightreservation.reservation.ReservationCreatedEvent;
 
-/** Wysyła e-mail przez SMTP skonfigurowany właściwościami spring.mail.* (włączane przez app.mail.enabled=true). */
 @Service
 @ConditionalOnProperty(name = "app.mail.enabled", havingValue = "true")
 public class EmailNotificationService implements NotificationService {

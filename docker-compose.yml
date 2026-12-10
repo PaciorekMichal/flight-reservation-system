@@ -1,9 +1,6 @@
-# Lokalny serwer SMTP do podglądu wysyłanych maili.
-# SMTP: localhost:1025, interfejs WWW: http://localhost:8025
 services:
   mailpit:
-    image: axllent/mailpit:latest
-    container_name: pgl-mailpit
+    image: axllent/mailpit
     ports:
-      - "1025:1025"
-      - "8025:8025"
+      - "1025:1025"   # SMTP
+      - "8025:8025"   # podgląd maili w przeglądarce
