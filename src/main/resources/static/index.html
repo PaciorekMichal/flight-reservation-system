@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>System rezerwacji lotów</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="topbar__inner">
+        <h1>✈ System rezerwacji lotów</h1>
+        <nav class="tabs" role="tablist">
+            <button class="tab is-active" data-tab="flights" role="tab">Loty</button>
+            <button class="tab" data-tab="passengers" role="tab">Pasażerowie</button>
+            <button class="tab" data-tab="reservations" role="tab">Rezerwacje</button>
+        </nav>
+        <a class="docs-link" href="/swagger-ui.html" target="_blank" rel="noopener">API (Swagger)</a>
+    </div>
+</header>
+
+<main class="container">
+    <div id="toast" class="toast" hidden></div>
+
+    <!-- LOTY -->
+    <section id="flights" class="panel">
+        <form id="flight-form" class="card form" novalidate>
+            <h2 data-title-create="Nowy lot" data-title-edit="Edycja lotu">Nowy lot</h2>
+            <input type="hidden" name="id">
+            <div class="grid">
+                <label>Numer lotu
+                    <input name="flightNumber" required placeholder="np. LO281" maxlength="6" autocomplete="off">
+                </label>
+                <label>Miejsce wylotu
+                    <input name="departureAirport" required placeholder="np. Warszawa (WAW)" maxlength="100">
+                </label>
+                <label>Miejsce przylotu
+                    <input name="arrivalAirport" required placeholder="np. Londyn (LHR)" maxlength="100">
+                </label>
+                <label>Data i godzina wylotu
+                    <input name="departureTime" type="datetime-local" required>
+                </label>
+                <label>Czas trwania (min)
+                    <input name="durationMinutes" type="number" min="1" max="1440" required>
+                </label>
+                <label>Liczba miejsc
+                    <input name="seatCount" type="number" min="1" max="1000" required>
+                </label>
+                <label>Typ podróży
+                    <select name="tripType">
+                        <option value="ONE_WAY">W jedną stronę</option>
+                        <option value="ROUND_TRIP">Lot + powrót</option>
+                    </select>
+                </label>
+            </div>
+            <ul class="errors" hidden></ul>
+            <div class="actions">
+                <button type="submit" class="btn btn--primary">Zapisz</button>
+                <button type="button" class="btn btn--ghost js-cancel" hidden>Anuluj edycję</button>
+            </div>
+        </form>
+        <div class="card table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Numer</th><th>Trasa</th><th>Wylot</th><th>Czas</th><th>Typ</th>
+                    <th>Miejsca (wolne / wszystkie)</th><th>Status</th><th></th>
+                </tr>
+                </thead>
+                <tbody id="flights-table"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- PASAŻEROWIE -->
+    <section id="passengers" class="panel" hidden>
+        <form id="passenger-form" class="card form" novalidate>
+            <h2 data-title-create="Nowy pasażer" data-title-edit="Edycja pasażera">Nowy pasażer</h2>
+            <input type="hidden" name="id">
+            <div class="grid">
+                <label>Imię <input name="firstName" required maxlength="50"></label>
+                <label>Nazwisko <input name="lastName" required maxlength="50"></label>
+                <label>Adres email <input name="email" type="email" required maxlength="254"></label>
+                <label>Numer telefonu <input name="phoneNumber" type="tel" required placeholder="+48 600 100 200"></label>
+            </div>
+            <ul class="errors" hidden></ul>
+            <div class="actions">
+                <button type="submit" class="btn btn--primary">Zapisz</button>
+                <button type="button" class="btn btn--ghost js-cancel" hidden>Anuluj edycję</button>
+            </div>
+        </form>
+        <div class="card table-wrap">
+            <table>
+                <thead>
+                <tr><th>Imię i nazwisko</th><th>Email</th><th>Telefon</th><th></th></tr>
+                </thead>
+                <tbody id="passengers-table"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- REZERWACJE -->
+    <section id="reservations" class="panel" hidden>
+        <form id="reservation-form" class="card form" novalidate>
+            <h2 data-title-create="Nowa rezerwacja" data-title-edit="Edycja rezerwacji">Nowa rezerwacja</h2>
+            <input type="hidden" name="id">
+            <div class="grid">
+                <label>Lot <select name="flightId" required></select></label>
+                <label>Pasażer <select name="passengerId" required></select></label>
+                <label>Miejsce <select name="seatNumber" required></select></label>
+            </div>
+            <p class="hint">Na liście miejsc widoczne są tylko wolne miejsca. Po utworzeniu rezerwacji pasażer dostaje e-mail z potwierdzeniem.</p>
+            <ul class="errors" hidden></ul>
+            <div class="actions">
+                <button type="submit" class="btn btn--primary">Zapisz</button>
+                <button type="button" class="btn btn--ghost js-cancel" hidden>Anuluj edycję</button>
+            </div>
+        </form>
+        <div class="card table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Numer rezerwacji</th><th>Lot</th><th>Wylot</th><th>Miejsce</th>
+                    <th>Pasażer</th><th>Kontakt</th><th>Status</th><th></th>
+                </tr>
+                </thead>
+                <tbody id="reservations-table"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

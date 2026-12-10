@@ -12,7 +12,7 @@ import jakarta.validation.constraints.Size;
 @DifferentAirports
 public record FlightRequest(
         @NotBlank(message = "Numer lotu jest wymagany")
-        @Pattern(regexp = "^[A-Z0-9]{2}[0-9]{1,4}$",
+        @Pattern(regexp = "^([A-Z0-9]{2}[0-9]{1,4})?$",
                 message = "Numer lotu musi mieć format: 2-znakowy kod linii + 1-4 cyfry, np. LO123")
         String flightNumber,
 
